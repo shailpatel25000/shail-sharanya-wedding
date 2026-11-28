@@ -3,7 +3,7 @@
    if a timing changes later, their calendar picks it up on its next refresh.
    The phone is detected from the browser and the guest sees one button for their calendar:
      iPhone/iPad  -> Apple Calendar subscription (webcal://), fallback link: Google Calendar
-     Android      -> Google Calendar subscription,            fallback link: each entry on its own
+     Android      -> the calendar file (one-time import),     fallback link: each entry on its own
      computer     -> Google Calendar subscription,            fallback link: the file for Apple Calendar / Outlook */
 (function () {
   "use strict";
@@ -52,26 +52,30 @@
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v5M9.5 15.5h5"/></svg>';
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-  /* One primary button for this phone, plus one quiet fallback link. */
+  /* One primary button for this phone, plus one quiet fallback link.
+     Android: the Google Calendar app accepts a subscription link, says "saved" and adds nothing (tested 28 Nov),
+     so Android gets the calendar file instead; opening it adds every entry (tested on Shail's phone). */
   function ctaHTML(W) {
     var n = entries(W).length;
-    var primary, fallback;
+    var primary, fallback, sub;
     if (isApple) {
       primary = '<a class="btn p cal" href="' + esc(webcalUrl(W)) + '">' + ICON + 'Add to Apple Calendar</a>';
+      sub = 'All ' + n + ' timings in one go. Updates if anything changes.';
       fallback = '<a class="cal-alt" href="' + esc(googleSubscribeUrl(W)) + '" target="_blank" rel="noopener">I use Google Calendar</a>';
+    } else if (isAndroid) {
+      primary = '<a class="btn p cal" href="' + esc(icsUrl(W)) + '">' + ICON + 'Add to calendar</a>';
+      sub = 'All ' + n + ' timings in one go. Tap Open when it downloads.';
+      fallback = '<details class="cal-each"><summary class="cal-alt">Add entries one at a time instead</summary><div class="cal-list">' +
+        entries(W).map(function (x) {
+          return '<a class="btn s" href="' + esc(googleEventUrl(x, W)) + '" target="_blank" rel="noopener"><span class="tnum">' +
+            x.e.dateISO.slice(8, 10) + ' ' + MON[+x.e.dateISO.slice(5, 7) - 1] + ' · ' + esc(x.c.from) + '</span>' + esc(x.c.title) + '</a>';
+        }).join("") + '</div></details>';
     } else {
       primary = '<a class="btn p cal" href="' + esc(googleSubscribeUrl(W)) + '" target="_blank" rel="noopener">' + ICON + 'Add to Google Calendar</a>';
-      if (isAndroid) {
-        fallback = '<details class="cal-each"><summary class="cal-alt">Add entries one at a time instead</summary><div class="cal-list">' +
-          entries(W).map(function (x) {
-            return '<a class="btn s" href="' + esc(googleEventUrl(x, W)) + '" target="_blank" rel="noopener"><span class="tnum">' +
-              x.e.dateISO.slice(8, 10) + ' ' + MON[+x.e.dateISO.slice(5, 7) - 1] + ' · ' + esc(x.c.from) + '</span>' + esc(x.c.title) + '</a>';
-          }).join("") + '</div></details>';
-      } else {
-        fallback = '<a class="cal-alt" href="' + esc(icsUrl(W)) + '">Apple Calendar or Outlook</a>';
-      }
+      sub = 'All ' + n + ' timings in one go. Updates if anything changes.';
+      fallback = '<a class="cal-alt" href="' + esc(icsUrl(W)) + '">Apple Calendar or Outlook</a>';
     }
-    return '<div class="cal-cta">' + primary + '<p class="cal-sub">All ' + n + ' timings in one go. Updates if anything changes.</p>' + fallback + '</div>';
+    return '<div class="cal-cta">' + primary + '<p class="cal-sub">' + sub + '</p>' + fallback + '</div>';
   }
 
   window.WeddingCal = { isApple: isApple, isAndroid: isAndroid, entries: entries, ctaHTML: ctaHTML,
