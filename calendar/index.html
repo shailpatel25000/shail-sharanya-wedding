@@ -4,31 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Add to calendar · Shail &amp; Sharanya</title>
-<meta name="description" content="Mehendi & Haldi, Sangeet and Wedding, 29 & 30 November 2026, Ahmedabad. Tap to add all three to your calendar.">
+<meta name="description" content="Mehendi & Haldi, Sangeet and Wedding, 29 & 30 November 2026, Ahmedabad. Tap to add them to your calendar.">
 <meta property="og:title" content="Add to calendar · Shail & Sharanya">
-<meta property="og:description" content="Mehendi & Haldi, Sangeet and Wedding, 29 & 30 November 2026, Ahmedabad. Tap to add all three to your calendar.">
+<meta property="og:description" content="Mehendi & Haldi, Sangeet and Wedding, 29 & 30 November 2026, Ahmedabad. Tap to add them to your calendar.">
 <meta property="og:image" content="https://shailpatel25000.github.io/shail-sharanya-wedding/art/monogram.jpg">
-<meta http-equiv="refresh" content="0; url=../wedding.ics">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Montserrat:wght@500;600&display=swap">
 <style>
-  :root{--bg:#f1f0e8;--fg:#2f3d37;--accent:#5b7d70;color-scheme:light}
+  :root{--bg:#f1f0e8;--fg:#2f3d37;--muted:#5f6b65;--accent:#5b7d70;--rule:#d5d8cc;color-scheme:light}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font-family:"Montserrat",system-ui,sans-serif;text-align:center;padding:24px max(18px,env(safe-area-inset-left,0px))}
+  main{width:min(100%,340px)}
   img{width:120px;border-radius:14px}
   h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:28px;margin:16px 0 6px}
-  p{margin:0 0 18px;font-size:14px;line-height:1.5;max-width:32ch}
-  a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
-  a.back{display:block;margin-top:14px;color:var(--accent);font-size:13px;font-weight:600}
+  p{margin:0 auto 18px;font-size:14px;line-height:1.5;max-width:32ch;color:var(--muted)}
+  .list{display:grid;gap:10px}
+  a.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+  a.btn.s{background:transparent;color:var(--fg);border:1.5px solid var(--accent);justify-content:flex-start}
+  a.btn.s span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);min-width:4.4em;text-align:left}
+  a.back{display:block;margin-top:16px;color:var(--accent);font-size:13px;font-weight:600}
 </style>
 </head>
 <body>
 <main>
   <img src="../art/monogram.jpg" alt="">
   <h1>Shail &amp; Sharanya</h1>
-  <p>Opening your calendar with all three events. If nothing happens, tap the button.</p>
-  <a class="btn" href="../wedding.ics">Add all events to calendar</a>
+  <p id="msg">Add Mehendi &amp; Haldi, Sangeet and the Wedding to your calendar.</p>
+  <div class="list" id="list"><a class="btn" href="../wedding.ics">Add all events to calendar</a></div>
   <a class="back" href="../">See the event details</a>
 </main>
-<script>try { location.replace("../wedding.ics"); } catch (e) {}</script>
+<script src="../js/content.js"></script>
+<script src="../js/cal.js"></script>
+<script>
+(function () {
+  var W = window.WEDDING, C = window.WeddingCal;
+  if (!W || !C) return;
+  if (C.isAndroid) {
+    // Google Calendar takes one event per link: show all three, each opens the app filled in
+    document.getElementById("msg").textContent = "Tap each event to open it in Google Calendar, then tap Save.";
+    document.getElementById("list").innerHTML = W.events.map(function (e, i) {
+      var d = e.dateISO.slice(8, 10) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+e.dateISO.slice(5, 7) - 1];
+      return '<a class="btn s" href="' + C.googleLink(e, W, i) + '" target="_blank" rel="noopener"><span>' + d + '</span>' + e.name.replace(/&/g, "&amp;") + '</a>';
+    }).join("");
+  } else if (C.isApple) {
+    // iPhone: opening the calendar file shows Apple's "Add All" sheet straight away
+    document.getElementById("msg").textContent = "Opening your calendar. If nothing happens, tap the button.";
+    location.replace("../wedding.ics");
+  }
+})();
+</script>
 </body>
 </html>

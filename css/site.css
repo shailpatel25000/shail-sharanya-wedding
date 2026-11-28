@@ -137,3 +137,12 @@ footer .wa svg{width:20px;height:20px;color:#25d366;flex:none}
 .stay-times dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent)}
 .stay-times dd{margin:4px 0 0;font-family:var(--f-display);font-size:18px;line-height:1.2}
 a.inline{color:var(--accent);font-weight:600;text-underline-offset:3px}
+
+/* Android: the calendar button opens a short list of per-event Google Calendar links */
+.calpick{flex-direction:column;align-items:center}
+.calpick summary{list-style:none;cursor:pointer}
+.calpick summary::-webkit-details-marker{display:none}
+.calpick-list{display:grid;gap:8px;margin-top:10px;width:min(100%,320px)}
+.calpick-list .note{margin:0 0 2px;text-align:center}
+.calpick-list .btn{justify-content:flex-start;gap:10px;background:color-mix(in srgb,var(--ev-bg) 70%,transparent)}
+.calpick-list .btn span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);min-width:4.2em;text-align:left}

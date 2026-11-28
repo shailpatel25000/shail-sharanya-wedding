@@ -106,6 +106,20 @@
     '</section>';
   }
 
+  /* add to calendar: iPhone gets Apple's "Add All" sheet, Android gets one Google Calendar link per event */
+  function calendarCta() {
+    var C = window.WeddingCal;
+    if (C && C.isAndroid) {
+      return '<details class="hero-cta calpick"><summary class="btn s cal">' + ICON_CAL + 'Add to Google Calendar</summary>' +
+        '<div class="calpick-list"><p class="note">Tap each event, then Save.</p>' +
+        W.events.map(function (e, i) {
+          return '<a class="btn s" href="' + esc(C.googleLink(e, W, i)) + '" target="_blank" rel="noopener">' +
+            '<span class="tnum">' + dayNum(e.dateISO) + ' ' + monShort(e.dateISO) + '</span> ' + esc(e.name) + '</a>';
+        }).join("") + '</div></details>';
+    }
+    return W.calendarFile ? '<p class="hero-cta"><a class="btn s cal" href="' + esc(W.calendarFile) + '">' + ICON_CAL + 'Add all events to calendar</a></p>' : '';
+  }
+
   /* first event lives at the bare URL so the QR link never depends on an event id */
   function tabHref(e) { return e === W.events[0] ? '#' : '#' + e.id; }
 
@@ -120,7 +134,7 @@
           '<p class="eyebrow">' + esc(W.dateLine) + ' <span class="dot">·</span> ' + esc(W.city) + '</p>' +
           '<h1 class="display">' + esc(W.couple.a) + ' <span class="amp">&amp;</span> ' + esc(W.couple.b) + '</h1>' +
           '<p class="lead">' + esc(W.invite) + '</p>' +
-          (W.calendarFile ? '<p class="hero-cta"><a class="btn s cal" href="' + esc(W.calendarFile) + '">' + ICON_CAL + 'Add all events to calendar</a></p>' : '') +
+          calendarCta() +
         '</header>' +
 
         '<nav class="strip" aria-label="Events"><ul class="tabs">' +
