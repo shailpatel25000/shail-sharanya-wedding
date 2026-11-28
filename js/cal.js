@@ -2,7 +2,7 @@
    Works like the Formula 1 calendar: the timings live in one public Google calendar and every guest subscribes to it,
    so a change made there reaches everyone. The phone is detected from the browser and gets one button:
      iPhone/iPad  -> Apple Calendar subscribes to the Google calendar's public feed (webcal://)
-     Android      -> Google's own "add calendar" link, which the Calendar app accepts; fallback: the .ics file
+     Android      -> Google's own "add calendar" link, which the Calendar app accepts
      computer     -> the same Google link; fallback: the feed for Apple Calendar / Outlook */
 (function () {
   "use strict";
@@ -60,19 +60,15 @@
 
   /* One primary button for this phone, plus one quiet fallback link. All three subscribe to the same Google calendar. */
   function ctaHTML(W) {
-    var n = entries(W).length;
-    var sub = 'All ' + n + ' timings in one go. Updates if anything changes.';
-    var primary, fallback;
+    var primary, fallback = '';
     if (isApple) {
       primary = '<a class="btn p cal" href="' + esc(webcalUrl(W)) + '">' + ICON + 'Add to Apple Calendar</a>';
       fallback = '<a class="cal-alt" href="' + esc(googleSubscribeUrl(W)) + '" target="_blank" rel="noopener">I use Google Calendar</a>';
     } else {
       primary = '<a class="btn p cal" href="' + esc(googleSubscribeUrl(W)) + '" target="_blank" rel="noopener">' + ICON + 'Add to Google Calendar</a>';
-      fallback = isAndroid
-        ? '<a class="cal-alt" href="' + esc(icsUrl(W)) + '">Not working? Download the calendar file</a>'
-        : '<a class="cal-alt" href="' + esc(webcalUrl(W)) + '">Apple Calendar or Outlook</a>';
+      if (!isAndroid) fallback = '<a class="cal-alt" href="' + esc(webcalUrl(W)) + '">Apple Calendar or Outlook</a>';
     }
-    return '<div class="cal-cta">' + primary + '<p class="cal-sub">' + sub + '</p>' + fallback + '</div>';
+    return '<div class="cal-cta">' + primary + fallback + '</div>';
   }
 
   window.WeddingCal = { isApple: isApple, isAndroid: isAndroid, entries: entries, ctaHTML: ctaHTML,
