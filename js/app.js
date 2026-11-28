@@ -82,7 +82,7 @@
   function stayPanel(st) {
     var here = W.events.filter(function (e) { return e.venue.mapsLink && e.venue.mapsLink === st.venue.mapsLink; });
     return '<section class="panel event" aria-labelledby="ev-name">' +
-      '<div class="art' + (st.artSmall ? ' art-small' : '') + '"><img src="' + esc(st.art) + '" alt=""></div>' +
+      '<div class="art' + (st.artSmall ? ' art-small' : '') + '"><img src="' + esc(st.art) + '" alt="' + esc(st.hotel) + '"></div>' +
       '<header class="evhead">' +
         '<p class="eyebrow">' + esc(st.name) + '</p>' +
         '<h2 class="display" id="ev-name">' + esc(st.hotel) + '</h2>' +

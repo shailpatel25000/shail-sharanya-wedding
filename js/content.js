@@ -130,8 +130,9 @@ window.WEDDING = {
     checkIn: "Whenever you arrive",
     checkOut: "Whenever you leave",
     checkNote: "No fixed times. All fair play.",
-    art: "art/monogram.jpg",            // swap for a photo of the hotel, e.g. "art/gateway.jpg"
-    artSmall: true,                     // the monogram is shown smaller than a full-width painting
-    palette: { bg: "#f1f0e8", fg: "#2f3d37", accent: "#5b7d70", accent2: "#b39b62", soft: "#e2e4d8" },
+    art: "art/gateway.jpg",
+    wash: "art/gateway-wash.jpg",
+    // dusk palette from the hotel photo: teal sky, warm window light
+    palette: { bg: "#132b33", fg: "#eef3f2", accent: "#e3b46a", accent2: "#30617c", soft: "#1c3a44" },
   },
 };
