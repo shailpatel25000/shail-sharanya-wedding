@@ -49,7 +49,7 @@
     var details = (c.note ? c.note + "\n\n" : "") + (e.dress ? "Dress code: " + e.dress.theme + "\n" : "") +
       (e.venue.mapsLink ? "Directions: " + e.venue.mapsLink + "\n" : "") + "Details: " + page;
     return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-      "&text=" + encodeURIComponent(c.title + " - " + W.couple.a + " & " + W.couple.b) +
+      "&text=" + encodeURIComponent(c.title) +
       "&dates=" + start + "/" + end + "&ctz=Asia%2FKolkata" +
       "&location=" + encodeURIComponent(c.location || (e.venue.name + ", " + e.venue.address)) +
       "&details=" + encodeURIComponent(details);

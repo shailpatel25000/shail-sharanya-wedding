@@ -3,16 +3,16 @@ VERSION:2.0
 PRODID:-//shail-sharanya-wedding//site//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Shail & Sharanya wedding
+X-WR-CALNAME:Sharanya & Shail wedding
 X-WR-TIMEZONE:Asia/Kolkata
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:mehendi-mehendi-2026@shail-sharanya-wedding
-DTSTAMP:20261128T151112Z
+DTSTAMP:20261128T151701Z
 DTSTART:20261129T043000Z
 DTEND:20261129T060000Z
-SUMMARY:Mehendi - Shail & Sharanya
+SUMMARY:Mehendi
 LOCATION:Gateway Hotel\, Sindhu Bhavan Road\, Ahmedabad
 DESCRIPTION:Dress code: Sunlit Boho\nDirections: https://maps.app.goo.gl/gC
  FKSY9LTFXQ22Eu6\nDetails: https://shailpatel25000.github.io/shail-sharanya
@@ -23,10 +23,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:mehendi-haldi-2026@shail-sharanya-wedding
-DTSTAMP:20261128T151112Z
+DTSTAMP:20261128T151701Z
 DTSTART:20261129T060000Z
 DTEND:20261129T083000Z
-SUMMARY:Haldi - Shail & Sharanya
+SUMMARY:Haldi
 LOCATION:Gateway Hotel\, Sindhu Bhavan Road\, Ahmedabad
 DESCRIPTION:Lunch from 12:00 PM\nDress code: Sunlit Boho\nDirections: https
  ://maps.app.goo.gl/gCFKSY9LTFXQ22Eu6\nDetails: https://shailpatel25000.git
@@ -37,10 +37,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:sangeet-sangeet-2026@shail-sharanya-wedding
-DTSTAMP:20261128T151112Z
+DTSTAMP:20261128T151701Z
 DTSTART:20261129T133000Z
 DTEND:20261129T144500Z
-SUMMARY:Sangeet - Shail & Sharanya
+SUMMARY:Sangeet
 LOCATION:Saket 4 by FMS\, Rancharda\, Near Shilaj\, Ahmedabad
 DESCRIPTION:Guests arrive. Dinner is served.\nDress code: Night on the Danc
  efloor\nDirections: https://maps.app.goo.gl/g1yKie9zu79Kzikv6\nDetails: ht
@@ -51,10 +51,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:sangeet-sangeet-performances-2026@shail-sharanya-wedding
-DTSTAMP:20261128T151112Z
+DTSTAMP:20261128T151701Z
 DTSTART:20261129T144500Z
 DTEND:20261129T154500Z
-SUMMARY:Sangeet performances - Shail & Sharanya
+SUMMARY:Sangeet performances
 LOCATION:Saket 4 by FMS\, Rancharda\, Near Shilaj\, Ahmedabad
 DESCRIPTION:Dress code: Night on the Dancefloor\nDirections: https://maps.a
  pp.goo.gl/g1yKie9zu79Kzikv6\nDetails: https://shailpatel25000.github.io/sh
@@ -65,10 +65,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:sangeet-sangeet-open-floor-2026@shail-sharanya-wedding
-DTSTAMP:20261128T151112Z
+DTSTAMP:20261128T151701Z
 DTSTART:20261129T154500Z
 DTEND:20261129T173000Z
-SUMMARY:Sangeet open floor - Shail & Sharanya
+SUMMARY:Sangeet open floor
 LOCATION:Saket 4 by FMS\, Rancharda\, Near Shilaj\, Ahmedabad
 DESCRIPTION:Dress code: Night on the Dancefloor\nDirections: https://maps.a
  pp.goo.gl/g1yKie9zu79Kzikv6\nDetails: https://shailpatel25000.github.io/sh
@@ -79,10 +79,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:wedding-baraat-2026@shail-sharanya-wedding
-DTSTAMP:20261128T151112Z
+DTSTAMP:20261128T151701Z
 DTSTART:20261130T081500Z
 DTEND:20261130T113000Z
-SUMMARY:Baraat - Shail & Sharanya
+SUMMARY:Baraat
 LOCATION:Shail's home\, 13 Samkeet Bungalows\, B/h The Grand Bhagwati\, Ahm
  edabad
 DESCRIPTION:Starts from Shail's home at 1:45 PM. Directions: https://maps.a
@@ -96,10 +96,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:wedding-varmala-2026@shail-sharanya-wedding
-DTSTAMP:20261128T151112Z
+DTSTAMP:20261128T151701Z
 DTSTART:20261130T120000Z
 DTEND:20261130T133000Z
-SUMMARY:Varmala - Shail & Sharanya
+SUMMARY:Varmala
 LOCATION:Vrundavan Party Plot\, Sindhu Bhavan Road\, Ahmedabad
 DESCRIPTION:Dress code: Sacred Mandap\nDirections: https://maps.app.goo.gl/
  8Ci11omZoiikDXpn8\nDetails: https://shailpatel25000.github.io/shail-sharan
@@ -110,10 +110,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:wedding-wedding-ceremonies-and-dinner-2026@shail-sharanya-wedding
-DTSTAMP:20261128T151112Z
+DTSTAMP:20261128T151701Z
 DTSTART:20261130T133000Z
 DTEND:20261130T173000Z
-SUMMARY:Wedding ceremonies and dinner - Shail & Sharanya
+SUMMARY:Wedding ceremonies and dinner
 LOCATION:Vrundavan Party Plot\, Sindhu Bhavan Road\, Ahmedabad
 DESCRIPTION:Dinner from 7:00 PM. Vidaai at 11:00 PM.\nDress code: Sacred Ma
  ndap\nDirections: https://maps.app.goo.gl/8Ci11omZoiikDXpn8\nDetails: http

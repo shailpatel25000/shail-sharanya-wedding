@@ -46,7 +46,7 @@ const lines = [
   "PRODID:-//shail-sharanya-wedding//site//EN",
   "CALSCALE:GREGORIAN",
   "METHOD:PUBLISH",
-  `X-WR-CALNAME:${text(couple + " wedding")}`,
+  `X-WR-CALNAME:${text(W.calendarName || couple + " wedding")}`,
   "X-WR-TIMEZONE:Asia/Kolkata",
   // subscribed calendars (Apple, Google) re-check the file; this asks for every 6 hours
   "REFRESH-INTERVAL;VALUE=DURATION:PT6H",
@@ -75,7 +75,7 @@ W.events.forEach((e, i) => {
       `DTSTAMP:${now}`,
       `DTSTART:${start}`,
       `DTEND:${end}`,
-      `SUMMARY:${text(c.title + " - " + couple)}`,
+      `SUMMARY:${text(c.title)}`,
       `LOCATION:${text(c.location || e.venue.name + ", " + e.venue.address)}`,
       `DESCRIPTION:${text(desc)}`,
       `URL:${page}`,
