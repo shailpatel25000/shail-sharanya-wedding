@@ -9,6 +9,9 @@ window.WEDDING = {
   invite: "Two days of celebration as we begin a lifetime together. We would love to have you there.",
   siteUrl: "https://shailpatel25000.github.io/shail-sharanya-wedding/",
   calendarFile: "wedding.ics",
+  // Public Google Calendar "Shail & Sharanya wedding" on shailpatel25000@gmail.com. Every phone subscribes to it,
+  // so editing an entry there updates every guest. Keep it in step with the times on this page.
+  googleCalendarId: "9c476cf2662f470b361dd713315e86e2ad83f5a093270152c089b598fd7dd878@group.calendar.google.com",
   weather: "Expect sunlit, warm days and crisp, cool evenings. Light wear works best by day, with a shawl or jacket for the night.",
   contact: [
     { name: "Shail", phone: "97277 37451" },
