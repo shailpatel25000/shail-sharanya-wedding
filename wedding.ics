@@ -1,0 +1,53 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//shail-sharanya-wedding//site//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shail & Sharanya wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:mehendi-2026@shail-sharanya-wedding
+DTSTAMP:20261128T135404Z
+DTSTART:20261129T043000Z
+DTEND:20261129T083000Z
+SUMMARY:Mehendi & Haldi - Shail & Sharanya
+LOCATION:Gateway Hotel\, Sindhu Bhavan Road\, Ahmedabad
+DESCRIPTION:10:00 AM  Mehendi\n11:30 AM  Haldi\n12:00 PM  Lunch\n\nDress co
+ de: Sunlit Boho\nDirections: https://maps.app.goo.gl/gCFKSY9LTFXQ22Eu6\nDe
+ tails: https://shailpatel25000.github.io/shail-sharanya-wedding/
+URL:https://shailpatel25000.github.io/shail-sharanya-wedding/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:sangeet-2026@shail-sharanya-wedding
+DTSTAMP:20261128T135404Z
+DTSTART:20261129T133000Z
+DTEND:20261129T173000Z
+SUMMARY:Sangeet - Shail & Sharanya
+LOCATION:Saket 4 by FMS\, Rancharda\, Near Shilaj\, Ahmedabad
+DESCRIPTION:7:00 PM  Guests arrive (Dinner)\n8:15 PM  Performances\n9:15 PM
+   Open floor\n\nDress code: Night on the Dancefloor\nDirections: https://m
+ aps.app.goo.gl/g1yKie9zu79Kzikv6\nDetails: https://shailpatel25000.github.
+ io/shail-sharanya-wedding/#sangeet
+URL:https://shailpatel25000.github.io/shail-sharanya-wedding/#sangeet
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:wedding-2026@shail-sharanya-wedding
+DTSTAMP:20261128T135404Z
+DTSTART:20261130T081500Z
+DTEND:20261130T173000Z
+SUMMARY:Wedding - Shail & Sharanya
+LOCATION:Vrundavan Party Plot\, Sindhu Bhavan Road\, Ahmedabad
+DESCRIPTION:1:45 PM  Baraat departs (From Shail's home)\n5:00 PM  Baraat ar
+ rives at the venue\n5:30 PM  Varmala\n7:00 PM  Wedding ceremonies (Dinner 
+ is served from 7:00 PM)\n11:00 PM  Vidaai\n\nDress code: Sacred Mandap\nDi
+ rections: https://maps.app.goo.gl/8Ci11omZoiikDXpn8\nDetails: https://shai
+ lpatel25000.github.io/shail-sharanya-wedding/#wedding
+URL:https://shailpatel25000.github.io/shail-sharanya-wedding/#wedding
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

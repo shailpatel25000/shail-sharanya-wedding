@@ -1,12 +1,15 @@
 /* ------------------------------------------------------------------
-   All site content lives here. Edit this file, nothing else.
-   Lines marked TODO are placeholders waiting for real content.
+   All site content lives here. Edit this file, then run
+   `node scripts/make-ics.js` so the calendar file matches.
    ------------------------------------------------------------------ */
 window.WEDDING = {
   couple: { a: "Shail", b: "Sharanya" },
   city: "Ahmedabad",
   dateLine: "29 & 30 November 2026",
   invite: "Two days of celebration as we begin a lifetime together. We would love to have you there.",
+  siteUrl: "https://shailpatel25000.github.io/shail-sharanya-wedding/",
+  calendarFile: "wedding.ics",
+  weather: "Expect sunlit, warm days and crisp, cool evenings. Light wear works best by day, with a shawl or jacket for the night.",
   contact: [
     { name: "Shail", phone: "97277 37451" },
     { name: "Sharanya", phone: "89200 60302" },
@@ -19,7 +22,7 @@ window.WEDDING = {
       short: "Mehendi",
       dayLabel: "Sunday, 29 November",
       dateISO: "2026-11-29",
-      start: "10:30 AM",
+      start: "10:00 AM",
       end: "2:00 PM",
       venue: {
         name: "Gateway Hotel",
@@ -27,12 +30,19 @@ window.WEDDING = {
         lat: null, lng: null,
         mapsLink: "https://maps.app.goo.gl/gCFKSY9LTFXQ22Eu6",
       },
-      dress: "", dressImage: "",                      // TODO text and/or an image path like "art/dress-mehendi.jpg"; both empty = "Coming soon"
-      about: "A relaxed morning of mehendi, haldi, music and lunch. Come early, stay for the food.", // TODO
-      flow: [                                         // TODO sample flow, replace
-        { t: "10:30 AM", title: "Mehendi", note: "Artists available for all guests" },
+      dress: {
+        theme: "Sunlit Boho",
+        vibe: "Bright, cheerful and colourful",
+        her: "Indo-Westerns, shararas and palazzo sets",
+        him: "Koti kurtas and jacket kurtas",
+        colours: { label: "Shades of sky blue or light pink", swatches: ["#b7cbda", "#7aacbb", "#df84a6", "#eab3be"] },
+        image: "art/dress-mehendi.jpg",
+      },
+      about: "A relaxed morning of mehendi, haldi, music and lunch. Come early, stay for the food.",
+      flow: [
+        { t: "10:00 AM", title: "Mehendi" },
         { t: "11:30 AM", title: "Haldi" },
-        { t: "1:00 PM",  title: "Lunch" },
+        { t: "12:00 PM", title: "Lunch" },
       ],
       art: "art/mehendi.jpg",
       // palette taken from the painting; wash = blurred copy used as page background
@@ -53,12 +63,18 @@ window.WEDDING = {
         lat: null, lng: null,
         mapsLink: "https://maps.app.goo.gl/g1yKie9zu79Kzikv6",
       },
-      dress: "", dressImage: "",                      // TODO
-      about: "An evening of performances by family and friends, followed by dinner and an open dance floor.", // TODO
-      flow: [                                         // TODO sample flow, replace
-        { t: "7:00 PM", title: "Guests arrive", note: "Welcome drinks" },
-        { t: "8:00 PM", title: "Performances" },
-        { t: "9:30 PM", title: "Dinner and open floor" },
+      dress: {
+        theme: "Night on the Dancefloor",
+        vibe: "Glamorous and chic",
+        her: "Drape skirts, drape sarees and Indo-Western sets",
+        him: "Suits and blazers",
+        image: "art/dress-sangeet.jpg",
+      },
+      about: "An evening of dinner, performances by family and friends, and an open dance floor.",
+      flow: [
+        { t: "7:00 PM", title: "Guests arrive", note: "Dinner" },
+        { t: "8:15 PM", title: "Performances" },
+        { t: "9:15 PM", title: "Open floor" },
       ],
       art: "art/sangeet.jpg",
       wash: "art/sangeet-wash.jpg",
@@ -70,7 +86,7 @@ window.WEDDING = {
       short: "Wedding",
       dayLabel: "Monday, 30 November",
       dateISO: "2026-11-30",
-      start: "2:30 PM",
+      start: "1:45 PM",
       end: "11:00 PM",
       venue: {
         name: "Vrundavan Party Plot",
@@ -78,13 +94,19 @@ window.WEDDING = {
         lat: null, lng: null,
         mapsLink: "https://maps.app.goo.gl/8Ci11omZoiikDXpn8",
       },
-      dress: "", dressImage: "",                      // TODO
-      about: "The baraat leaves from Shail's home in the afternoon and reaches the venue by evening. Hastmelap, dinner and vidaai follow.", // TODO
+      dress: {
+        theme: "Sacred Mandap",
+        vibe: "Classic, royal and traditional Indian",
+        her: "Sarees and lehengas",
+        him: "Sherwanis and bandhgalas",
+        image: "art/dress-wedding.jpg",
+      },
+      about: "The baraat leaves from Shail's home at 1:45 PM and reaches the venue by 5:00 PM. Varmala, the wedding ceremonies, dinner and vidaai follow.",
       flow: [
-        { t: "2:30 PM",  title: "Baraat departs", note: "From Shail's home" },
+        { t: "1:45 PM",  title: "Baraat departs", note: "From Shail's home" },
         { t: "5:00 PM",  title: "Baraat arrives at the venue" },
-        { t: "6:30 PM",  title: "Hastmelap" },
-        { t: "7:00 PM",  title: "Dinner" },
+        { t: "5:30 PM",  title: "Varmala" },
+        { t: "7:00 PM",  title: "Wedding ceremonies", note: "Dinner is served from 7:00 PM" },
         { t: "11:00 PM", title: "Vidaai" },
       ],
       art: "art/wedding.jpg",
@@ -92,4 +114,24 @@ window.WEDDING = {
       palette: { bg: "#f3e9d8", fg: "#5a1e14", accent: "#8c2f1d", accent2: "#5f7a2d", soft: "#e8d9c2" },
     },
   ],
+
+  // Accommodation tab. Not an event, so it is left out of the calendar file.
+  stay: {
+    id: "stay",
+    name: "Accommodation",
+    chipLabel: "Stay",
+    hotel: "Gateway Hotel",
+    venue: {
+      name: "Gateway Hotel",
+      address: "Sindhu Bhavan Road, Ahmedabad",
+      lat: null, lng: null,
+      mapsLink: "https://maps.app.goo.gl/gCFKSY9LTFXQ22Eu6",
+    },
+    checkIn: "Whenever you arrive",
+    checkOut: "Whenever you leave",
+    checkNote: "No fixed times. All fair play.",
+    art: "art/monogram.jpg",            // swap for a photo of the hotel, e.g. "art/gateway.jpg"
+    artSmall: true,                     // the monogram is shown smaller than a full-width painting
+    palette: { bg: "#f1f0e8", fg: "#2f3d37", accent: "#5b7d70", accent2: "#b39b62", soft: "#e2e4d8" },
+  },
 };
