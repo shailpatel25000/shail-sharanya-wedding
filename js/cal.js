@@ -3,7 +3,7 @@
    so a change made there reaches everyone. The phone is detected from the browser and gets one button:
      iPhone/iPad  -> Apple Calendar subscribes to the Google calendar's public feed (webcal://)
      Android      -> Google's own "add calendar" link, which the Calendar app accepts
-     computer     -> the same Google link; fallback: the feed for Apple Calendar / Outlook */
+     computer     -> the same Google link */
 (function () {
   "use strict";
   var ua = navigator.userAgent || "";
@@ -58,17 +58,12 @@
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v5M9.5 15.5h5"/></svg>';
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-  /* One primary button for this phone, plus one quiet fallback link. All three subscribe to the same Google calendar. */
+  /* One button for this phone, nothing else. All of them subscribe to the same Google calendar. */
   function ctaHTML(W) {
-    var primary, fallback = '';
-    if (isApple) {
-      primary = '<a class="btn p cal" href="' + esc(webcalUrl(W)) + '">' + ICON + 'Add to Apple Calendar</a>';
-      fallback = '<a class="cal-alt" href="' + esc(googleSubscribeUrl(W)) + '" target="_blank" rel="noopener">I use Google Calendar</a>';
-    } else {
-      primary = '<a class="btn p cal" href="' + esc(googleSubscribeUrl(W)) + '" target="_blank" rel="noopener">' + ICON + 'Add to Google Calendar</a>';
-      if (!isAndroid) fallback = '<a class="cal-alt" href="' + esc(webcalUrl(W)) + '">Apple Calendar or Outlook</a>';
-    }
-    return '<div class="cal-cta">' + primary + fallback + '</div>';
+    var btn = isApple
+      ? '<a class="btn p cal" href="' + esc(webcalUrl(W)) + '">' + ICON + 'Add to Apple Calendar</a>'
+      : '<a class="btn p cal" href="' + esc(googleSubscribeUrl(W)) + '" target="_blank" rel="noopener">' + ICON + 'Add to Google Calendar</a>';
+    return '<div class="cal-cta">' + btn + '</div>';
   }
 
   window.WeddingCal = { isApple: isApple, isAndroid: isAndroid, entries: entries, ctaHTML: ctaHTML,
