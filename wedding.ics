@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:mehendi-mehendi-2026@shail-sharanya-wedding
-DTSTAMP:20261128T141246Z
+DTSTAMP:20261128T151112Z
 DTSTART:20261129T043000Z
 DTEND:20261129T060000Z
 SUMMARY:Mehendi - Shail & Sharanya
@@ -23,7 +23,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:mehendi-haldi-2026@shail-sharanya-wedding
-DTSTAMP:20261128T141246Z
+DTSTAMP:20261128T151112Z
 DTSTART:20261129T060000Z
 DTEND:20261129T083000Z
 SUMMARY:Haldi - Shail & Sharanya
@@ -37,7 +37,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:sangeet-sangeet-2026@shail-sharanya-wedding
-DTSTAMP:20261128T141246Z
+DTSTAMP:20261128T151112Z
 DTSTART:20261129T133000Z
 DTEND:20261129T144500Z
 SUMMARY:Sangeet - Shail & Sharanya
@@ -51,7 +51,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:sangeet-sangeet-performances-2026@shail-sharanya-wedding
-DTSTAMP:20261128T141246Z
+DTSTAMP:20261128T151112Z
 DTSTART:20261129T144500Z
 DTEND:20261129T154500Z
 SUMMARY:Sangeet performances - Shail & Sharanya
@@ -65,7 +65,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:sangeet-sangeet-open-floor-2026@shail-sharanya-wedding
-DTSTAMP:20261128T141246Z
+DTSTAMP:20261128T151112Z
 DTSTART:20261129T154500Z
 DTEND:20261129T173000Z
 SUMMARY:Sangeet open floor - Shail & Sharanya
@@ -79,23 +79,24 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:wedding-baraat-2026@shail-sharanya-wedding
-DTSTAMP:20261128T141246Z
+DTSTAMP:20261128T151112Z
 DTSTART:20261130T081500Z
 DTEND:20261130T113000Z
 SUMMARY:Baraat - Shail & Sharanya
-LOCATION:From Shail's home to Vrundavan Party Plot\, Sindhu Bhavan Road\, A
- hmedabad
-DESCRIPTION:Departs from Shail's home at 1:45 PM and arrives at the venue a
- t 5:00 PM.\nDress code: Sacred Mandap\nDirections: https://maps.app.goo.gl
- /8Ci11omZoiikDXpn8\nDetails: https://shailpatel25000.github.io/shail-shara
- nya-wedding/#wedding
+LOCATION:Shail's home\, 13 Samkeet Bungalows\, B/h The Grand Bhagwati\, Ahm
+ edabad
+DESCRIPTION:Starts from Shail's home at 1:45 PM. Directions: https://maps.a
+ pp.goo.gl/dLTVkCaegWCueWpn9. Arrives at Vrundavan Party Plot at 5:00 PM.\n
+ Dress code: Sacred Mandap\nDirections: https://maps.app.goo.gl/8Ci11omZoii
+ kDXpn8\nDetails: https://shailpatel25000.github.io/shail-sharanya-wedding/
+ #wedding
 URL:https://shailpatel25000.github.io/shail-sharanya-wedding/#wedding
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:wedding-varmala-2026@shail-sharanya-wedding
-DTSTAMP:20261128T141246Z
+DTSTAMP:20261128T151112Z
 DTSTART:20261130T120000Z
 DTEND:20261130T133000Z
 SUMMARY:Varmala - Shail & Sharanya
@@ -109,7 +110,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:wedding-wedding-ceremonies-and-dinner-2026@shail-sharanya-wedding
-DTSTAMP:20261128T141246Z
+DTSTAMP:20261128T151112Z
 DTSTART:20261130T133000Z
 DTEND:20261130T173000Z
 SUMMARY:Wedding ceremonies and dinner - Shail & Sharanya

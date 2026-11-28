@@ -22,10 +22,10 @@
     if (typeof v.lat === "number" && typeof v.lng === "number") return "https://www.google.com/maps/dir/?api=1&destination=" + v.lat + "," + v.lng;
     return v.mapsLink || null;
   }
-  function directionsButtons(v) {
+  function directionsButtons(v, label) {
     var L = mapLink(v);
     if (!L) return '<a class="btn p" aria-disabled="true">' + ICON_PIN + 'Location coming soon</a>';
-    return '<a class="btn p" href="' + esc(L) + '" target="_blank" rel="noopener">' + ICON_PIN + 'Directions in Google Maps</a>';
+    return '<a class="btn p" href="' + esc(L) + '" target="_blank" rel="noopener">' + ICON_PIN + esc(label || 'Directions in Google Maps') + '</a>';
   }
 
   /* ---------- timeline: time | rail of dots joined by a line | text ---------- */
@@ -65,9 +65,16 @@
       '</header>' +
       '<section class="block">' +
         '<h2 class="sec-title">Getting there</h2>' +
+        (sel.departure ?
+          '<div class="stop"><p class="stop-label">' + esc(sel.departure.label) + (sel.departure.time ? ' · ' + esc(sel.departure.time) : '') + '</p>' +
+          '<p class="venue-name">' + esc(sel.departure.name) + '</p>' +
+          '<p class="venue-addr">' + esc(sel.departure.address) + '</p>' +
+          '<div class="btns">' + directionsButtons(sel.departure, 'Directions to ' + sel.departure.name) + '</div></div>' +
+          '<div class="stop"><p class="stop-label">Venue</p>' : '') +
         '<p class="venue-name">' + esc(sel.venue.name) + '</p>' +
         '<p class="venue-addr">' + esc(sel.venue.address) + '</p>' +
-        '<div class="btns">' + directionsButtons(sel.venue) + '</div>' +
+        '<div class="btns">' + directionsButtons(sel.venue, sel.departure ? 'Directions to the venue' : '') + '</div>' +
+        (sel.departure ? '</div>' : '') +
       '</section>' +
       '<section class="block"><h2 class="sec-title">Dress code</h2>' + dressBlock(sel) + '</section>' +
       (sel.about ? '<section class="block about"><h2 class="sec-title">About</h2><p>' + esc(sel.about) + '</p></section>' : '') +

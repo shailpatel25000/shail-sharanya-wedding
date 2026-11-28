@@ -107,6 +107,14 @@ window.WEDDING = {
         lat: null, lng: null,
         mapsLink: "https://maps.app.goo.gl/8Ci11omZoiikDXpn8",
       },
+      // where the baraat sets off from, shown above the venue under "Getting there"
+      departure: {
+        label: "Baraat starts from",
+        time: "1:45 PM",
+        name: "Shail's home",
+        address: "13 Samkeet Bungalows, B/h The Grand Bhagwati, Ahmedabad",
+        mapsLink: "https://maps.app.goo.gl/dLTVkCaegWCueWpn9",
+      },
       dress: {
         theme: "Sacred Mandap",
         vibe: "Classic, royal and traditional Indian",
@@ -116,8 +124,8 @@ window.WEDDING = {
       },
       about: "The baraat leaves from Shail's home at 1:45 PM and reaches the venue by 5:00 PM. Varmala, the wedding ceremonies, dinner and vidaai follow.",
       cal: [
-        { title: "Baraat", from: "1:45 PM", to: "5:00 PM", location: "From Shail's home to Vrundavan Party Plot, Sindhu Bhavan Road, Ahmedabad",
-          note: "Departs from Shail's home at 1:45 PM and arrives at the venue at 5:00 PM." },
+        { title: "Baraat", from: "1:45 PM", to: "5:00 PM", location: "Shail's home, 13 Samkeet Bungalows, B/h The Grand Bhagwati, Ahmedabad",
+          note: "Starts from Shail's home at 1:45 PM. Directions: https://maps.app.goo.gl/dLTVkCaegWCueWpn9. Arrives at Vrundavan Party Plot at 5:00 PM." },
         { title: "Varmala", from: "5:30 PM", to: "7:00 PM" },
         { title: "Wedding ceremonies and dinner", from: "7:00 PM", to: "11:00 PM", note: "Dinner from 7:00 PM. Vidaai at 11:00 PM." },
       ],

@@ -148,3 +148,7 @@ a.inline{color:var(--accent);font-weight:600;text-underline-offset:3px}
 .cal-list{display:grid;gap:8px;width:100%;margin-top:6px}
 .cal-list .btn{justify-content:flex-start;gap:10px;background:color-mix(in srgb,var(--ev-bg) 70%,transparent);font-size:13px}
 .cal-list .btn span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+
+/* wedding: baraat start + venue as two stops under "Getting there" */
+.stop + .stop{margin-top:18px;padding-top:16px;border-top:1px dashed var(--rule)}
+.stop-label{margin:0 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent)}
