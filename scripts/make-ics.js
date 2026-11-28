@@ -48,38 +48,46 @@ const lines = [
   "METHOD:PUBLISH",
   `X-WR-CALNAME:${text(couple + " wedding")}`,
   "X-WR-TIMEZONE:Asia/Kolkata",
+  // subscribed calendars (Apple, Google) re-check the file; this asks for every 6 hours
+  "REFRESH-INTERVAL;VALUE=DURATION:PT6H",
+  "X-PUBLISHED-TTL:PT6H",
 ];
 
+// one calendar entry per timing in e.cal (falls back to the whole event)
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+let count = 0;
 W.events.forEach((e, i) => {
-  const start = utcStamp(e.dateISO, e.start);
-  let end = utcStamp(e.dateISO, e.end);
-  if (end <= start) end = utcStamp(e.dateISO, e.end, 1); // runs past midnight
   const page = W.siteUrl + (i === 0 ? "" : "#" + e.id);
   const maps = e.venue.mapsLink || "";
-  const desc = [
-    ...e.flow.map((f) => `${f.t}  ${f.title}${f.note ? " (" + f.note + ")" : ""}`),
-    "",
-    e.dress ? `Dress code: ${e.dress.theme}` : "",
-    maps ? `Directions: ${maps}` : "",
-    `Details: ${page}`,
-  ].filter((x, k, a) => x !== "" || (k > 0 && a[k - 1] !== "")).join("\n");
-  lines.push(
-    "BEGIN:VEVENT",
-    `UID:${e.id}-2026@shail-sharanya-wedding`,
-    `DTSTAMP:${now}`,
-    `DTSTART:${start}`,
-    `DTEND:${end}`,
-    `SUMMARY:${text(e.name + " - " + couple)}`,
-    `LOCATION:${text(e.venue.name + ", " + e.venue.address)}`,
-    `DESCRIPTION:${text(desc)}`,
-    `URL:${page}`,
-    "STATUS:CONFIRMED",
-    "TRANSP:OPAQUE",
-    "END:VEVENT"
-  );
+  (e.cal || [{ title: e.name, from: e.start, to: e.end }]).forEach((c) => {
+    const start = utcStamp(e.dateISO, c.from);
+    let end = utcStamp(e.dateISO, c.to);
+    if (end <= start) end = utcStamp(e.dateISO, c.to, 1); // runs past midnight
+    const desc = [
+      c.note || "",
+      e.dress ? `Dress code: ${e.dress.theme}` : "",
+      maps ? `Directions: ${maps}` : "",
+      `Details: ${page}`,
+    ].filter(Boolean).join(String.fromCharCode(10));
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:${e.id}-${slug(c.title)}-2026@shail-sharanya-wedding`,
+      `DTSTAMP:${now}`,
+      `DTSTART:${start}`,
+      `DTEND:${end}`,
+      `SUMMARY:${text(c.title + " - " + couple)}`,
+      `LOCATION:${text(c.location || e.venue.name + ", " + e.venue.address)}`,
+      `DESCRIPTION:${text(desc)}`,
+      `URL:${page}`,
+      "STATUS:CONFIRMED",
+      "TRANSP:OPAQUE",
+      "END:VEVENT"
+    );
+    count++;
+  });
 });
 lines.push("END:VCALENDAR");
 
 const out = path.join(root, W.calendarFile || "wedding.ics");
 fs.writeFileSync(out, lines.map(fold).join("\r\n") + "\r\n", "utf8");
-console.log("wrote", path.relative(root, out), W.events.map((e) => `${e.id} ${utcStamp(e.dateISO, e.start)}`).join(", "));
+console.log("wrote", path.relative(root, out), count, "entries");

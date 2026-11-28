@@ -14,7 +14,6 @@
     return "--ev-bg:" + p.bg + ";--ev-fg:" + p.fg + ";--ev-accent:" + p.accent + ";--ev-accent2:" + p.accent2 + ";--ev-soft:" + p.soft;
   }
   var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4c.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.5 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>';
-  var ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v5M9.5 15.5h5"/></svg>';
   var ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 
   /* ---------- directions: one QR, one site, one Google Maps link on every platform.
@@ -106,18 +105,9 @@
     '</section>';
   }
 
-  /* add to calendar: iPhone gets Apple's "Add All" sheet, Android gets one Google Calendar link per event */
+  /* add to calendar: js/cal.js picks the right button for this phone (see the notes there) */
   function calendarCta() {
-    var C = window.WeddingCal;
-    if (C && C.isAndroid) {
-      return '<details class="hero-cta calpick"><summary class="btn s cal">' + ICON_CAL + 'Add to Google Calendar</summary>' +
-        '<div class="calpick-list"><p class="note">Tap each event, then Save.</p>' +
-        W.events.map(function (e, i) {
-          return '<a class="btn s" href="' + esc(C.googleLink(e, W, i)) + '" target="_blank" rel="noopener">' +
-            '<span class="tnum">' + dayNum(e.dateISO) + ' ' + monShort(e.dateISO) + '</span> ' + esc(e.name) + '</a>';
-        }).join("") + '</div></details>';
-    }
-    return W.calendarFile ? '<p class="hero-cta"><a class="btn s cal" href="' + esc(W.calendarFile) + '">' + ICON_CAL + 'Add all events to calendar</a></p>' : '';
+    return window.WeddingCal ? '<div class="hero-cta">' + window.WeddingCal.ctaHTML(W) + '</div>' : '';
   }
 
   /* first event lives at the bare URL so the QR link never depends on an event id */

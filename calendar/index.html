@@ -21,6 +21,16 @@
   a.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
   a.btn.s{background:transparent;color:var(--fg);border:1.5px solid var(--accent);justify-content:flex-start}
   a.btn.s span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);min-width:4.4em;text-align:left}
+  .cal-cta{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .cal-cta .btn{width:100%}
+  .cal-cta svg{width:18px;height:18px}
+  .cal-sub{margin:2px 0 0;font-size:12.5px}
+  .cal-alt{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+  .cal-each{width:100%;display:flex;flex-direction:column;align-items:center}
+  .cal-each summary{list-style:none}
+  .cal-each summary::-webkit-details-marker{display:none}
+  .cal-list{display:grid;gap:8px;width:100%;margin-top:6px}
+  .cal-list span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
   a.back{display:block;margin-top:16px;color:var(--accent);font-size:13px;font-weight:600}
 </style>
 </head>
@@ -32,24 +42,15 @@
   <div class="list" id="list"><a class="btn" href="../wedding.ics">Add all events to calendar</a></div>
   <a class="back" href="../">See the event details</a>
 </main>
-<script src="../js/content.js"></script>
-<script src="../js/cal.js"></script>
+<script src="../js/content.js?v=14"></script>
+<script src="../js/cal.js?v=14"></script>
 <script>
 (function () {
+  // same single button as the site: Apple Calendar subscription on iPhone, Google Calendar subscription elsewhere
   var W = window.WEDDING, C = window.WeddingCal;
   if (!W || !C) return;
-  if (C.isAndroid) {
-    // Google Calendar takes one event per link: show all three, each opens the app filled in
-    document.getElementById("msg").textContent = "Tap each event to open it in Google Calendar, then tap Save.";
-    document.getElementById("list").innerHTML = W.events.map(function (e, i) {
-      var d = e.dateISO.slice(8, 10) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+e.dateISO.slice(5, 7) - 1];
-      return '<a class="btn s" href="' + C.googleLink(e, W, i) + '" target="_blank" rel="noopener"><span>' + d + '</span>' + e.name.replace(/&/g, "&amp;") + '</a>';
-    }).join("");
-  } else if (C.isApple) {
-    // iPhone: opening the calendar file shows Apple's "Add All" sheet straight away
-    document.getElementById("msg").textContent = "Opening your calendar. If nothing happens, tap the button.";
-    location.replace("../wedding.ics");
-  }
+  document.getElementById("msg").textContent = "Mehendi & Haldi, Sangeet and the Wedding, every timing in one tap.";
+  document.getElementById("list").innerHTML = C.ctaHTML(W);
 })();
 </script>
 </body>

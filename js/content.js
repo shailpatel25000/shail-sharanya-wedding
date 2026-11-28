@@ -39,6 +39,11 @@ window.WEDDING = {
         image: "art/dress-mehendi.jpg",
       },
       about: "A relaxed morning of mehendi, haldi, music and lunch. Come early, stay for the food.",
+      // calendar entries: each timing is its own entry so reminders fire for each
+      cal: [
+        { title: "Mehendi", from: "10:00 AM", to: "11:30 AM" },
+        { title: "Haldi", from: "11:30 AM", to: "2:00 PM", note: "Lunch from 12:00 PM" },
+      ],
       flow: [
         { t: "10:00 AM", title: "Mehendi" },
         { t: "11:30 AM", title: "Haldi" },
@@ -71,6 +76,11 @@ window.WEDDING = {
         image: "art/dress-sangeet.jpg",
       },
       about: "An evening of dinner, performances by family and friends, and an open dance floor.",
+      cal: [
+        { title: "Sangeet", from: "7:00 PM", to: "8:15 PM", note: "Guests arrive. Dinner is served." },
+        { title: "Sangeet performances", from: "8:15 PM", to: "9:15 PM" },
+        { title: "Sangeet open floor", from: "9:15 PM", to: "11:00 PM" },
+      ],
       flow: [
         { t: "7:00 PM", title: "Guests arrive", note: "Dinner" },
         { t: "8:15 PM", title: "Performances" },
@@ -102,6 +112,12 @@ window.WEDDING = {
         image: "art/dress-wedding.jpg",
       },
       about: "The baraat leaves from Shail's home at 1:45 PM and reaches the venue by 5:00 PM. Varmala, the wedding ceremonies, dinner and vidaai follow.",
+      cal: [
+        { title: "Baraat", from: "1:45 PM", to: "5:00 PM", location: "From Shail's home to Vrundavan Party Plot, Sindhu Bhavan Road, Ahmedabad",
+          note: "Departs from Shail's home at 1:45 PM and arrives at the venue at 5:00 PM." },
+        { title: "Varmala", from: "5:30 PM", to: "7:00 PM" },
+        { title: "Wedding ceremonies and dinner", from: "7:00 PM", to: "11:00 PM", note: "Dinner from 7:00 PM. Vidaai at 11:00 PM." },
+      ],
       flow: [
         { t: "1:45 PM",  title: "Baraat departs", note: "From Shail's home" },
         { t: "5:00 PM",  title: "Baraat arrives at the venue" },
